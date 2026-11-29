@@ -1,3 +1,19 @@
 spring:
  application:
   name: SpaceMissionManagementSystemUsingDataJPA
+
+ datasource:
+  url: jdbc:oracle:thin:@localhost:1521:FREE
+  driver-class-name: oracle:jdbc:OracleDriver
+  username: shankar
+  password: BHAWANI
+
+ jpa:
+  hibernate:
+   ddl-auto: update
+   
+  show-sql: true
+  
+  properties:
+   hibernate:
+    formate_sql: true
