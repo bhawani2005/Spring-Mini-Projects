@@ -1,6 +1,6 @@
-
 <%@ page language="java" contentType="text/html; charset=UTF-8"
-	pageEncoding="UTF-8"%>
+    pageEncoding="UTF-8" isELIgnored="true" %>
+<%@ page import="java.util.*" %>
 
 <!DOCTYPE html>
 <html>
@@ -9,82 +9,389 @@
 <title>My Country India</title>
 
 <style>
+* {
+    box-sizing: border-box;
+}
+
 body {
-	font-family: Arial, sans-serif;
-	background-color: #f5f5f5;
-	text-align: center;
-	margin: 0;
-	padding: 40px;
-}
-
-h1 {
-	color: #138808;
-	font-size: 40px;
-}
-
-.flag {
-	font-size: 100px;
-	margin: 20px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #fff8ef, #f0fff4);
+    margin: 0;
+    padding: 35px 15px;
+    color: #333;
 }
 
 .content {
-	background-color: white;
-	padding: 25px;
-	margin: auto;
-	max-width: 700px;
-	border-radius: 12px;
-	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    background: white;
+    max-width: 950px;
+    margin: auto;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.10);
 }
 
-p {
-	font-size: 18px;
-	line-height: 1.8;
-	color: #333;
+h1 {
+    color: #138808;
+    font-size: 42px;
+    margin-bottom: 10px;
 }
 
 h2 {
-	color: #FF9933;
+    color: #FF9933;
+    margin-top: 30px;
 }
 
-.flag img {
-	width: 220px;
-	height: auto;
-	margin: 20px;
-	border: 1px solid #ddd;
-	border-radius: 5px;
+/* ===== FLAG AND POLE ===== */
+
+.flag {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    height: 300px;
+    margin: 45px auto;
+    perspective: 1000px;
+}
+
+.flag-pole {
+    width: 8px;
+    height: 275px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 5;
+    background: linear-gradient(to right, #777, #eee, #999);
+    border-radius: 5px;
+    box-shadow: 2px 3px 5px rgba(0,0,0,0.2);
+}
+
+.flag-pole::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: -5px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff4a3, #d4a017 70%);
+}
+
+.flag-svg {
+    width: 260px;
+    height: 174px;
+    overflow: visible;
+    display: block;
+    margin: 0;
+}
+
+/* ===== INTRO ===== */
+
+.intro {
+    font-size: 17px;
+    line-height: 1.8;
+    text-align: justify;
+    color: #555;
+}
+
+/* ===== MINISTERS ===== */
+
+.section-title {
+    color: #138808;
+    border-bottom: 3px solid #FF9933;
+    display: inline-block;
+    padding-bottom: 8px;
+    margin: 35px 0 25px;
+}
+
+.minister-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.minister-card {
+    background: #fff;
+    border-left: 5px solid #138808;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    transition: 0.3s ease;
+}
+
+.minister-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    border-left-color: #FF9933;
+}
+
+.minister-number {
+    display: inline-block;
+    background: #fff0df;
+    color: #e87500;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.minister-role {
+    font-size: 15px;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.minister-name {
+    font-size: 19px;
+    font-weight: bold;
+    color: #138808;
+    margin: 0;
+}
+
+.no-data {
+    color: #c0392b;
+    padding: 20px;
+    background: #fff0f0;
+    border-radius: 8px;
+}
+
+/* ===== FOOTER ===== */
+
+footer {
+    margin-top: 35px;
+    padding: 15px;
+    border-top: 2px solid #eee;
+    color: #138808;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 600px) {
+    .content { padding: 20px 15px; }
+    h1 { font-size: 32px; }
+    .flag-svg { width: 210px; height: 140px; }
+    .flag-pole { height: 235px; }
+    .minister-container { grid-template-columns: 1fr; }
 }
 </style>
-
 </head>
 
 <body>
 
-	<div class="content">
+<div class="content">
 
-		<h1>My Country India</h1>
+    <h1>My Country India 🇮🇳</h1>
 
-		<div class="flag">
-			<img src="https://flagcdn.com/w320/in.png" alt="Indian National Flag">
-		</div>
+    <!-- Indian Flag -->
+    <div class="flag">
 
-		<h2>Proud to be an Indian!</h2>
+        <div class="flag-pole"></div>
 
-		<p>India is my beautiful country. It is one of the oldest
-			civilizations in the world.</p>
+        <svg class="flag-svg" id="flagSvg"
+             viewBox="0 0 300 200"
+             xmlns="http://www.w3.org/2000/svg">
 
-		<p>India is famous for its rich culture, traditions, festivals,
-			historical monuments and diversity.</p>
+            <defs>
+                <!-- Flag artwork (drawn once, reused by every strip) -->
+                <g id="flagArt">
+                    <rect x="0" y="0"      width="300" height="66.67" fill="#FF9933"/>
+                    <rect x="0" y="66.67"  width="300" height="66.66" fill="#FFFFFF"/>
+                    <rect x="0" y="133.33" width="300" height="66.67" fill="#138808"/>
 
-		<p>Our national flag is known as the Tiranga. It has three
-			colours: Saffron, White and Green, with the Ashoka Chakra in the
-			centre.</p>
+                    <!-- Ashoka Chakra -->
+                    <circle cx="150" cy="100" r="25" fill="none"
+                            stroke="#000080" stroke-width="2.5"/>
+                    <circle cx="150" cy="100" r="3" fill="#000080"/>
 
-		<p>India is the world's largest democracy. We celebrate unity in
-			diversity.</p>
+                    <g stroke="#000080" stroke-width="1.5">
+                        <line x1="150"   y1="75"   x2="150"   y2="125"/>
+                        <line x1="125"   y1="100"  x2="175"   y2="100"/>
+                        <line x1="132.3" y1="82.3" x2="167.7" y2="117.7"/>
+                        <line x1="167.7" y1="82.3" x2="132.3" y2="117.7"/>
+                        <line x1="140.4" y1="76.9" x2="159.6" y2="123.1"/>
+                        <line x1="159.6" y1="76.9" x2="140.4" y2="123.1"/>
+                        <line x1="126.9" y1="90.4" x2="173.1" y2="109.6"/>
+                        <line x1="173.1" y1="90.4" x2="126.9" y2="109.6"/>
+                    </g>
+                </g>
+            </defs>
 
-		<h2>Jai Hind! 🇮🇳</h2>
+            <!-- Strips are generated by JavaScript -->
+            <g id="flagCloth"></g>
 
-	</div>
+        </svg>
+
+    </div>
+
+    <!-- India Introduction -->
+    <h2>Proud to be an Indian!</h2>
+
+    <p class="intro">
+        India is my beautiful country. It is one of the oldest
+        civilizations in the world.
+    </p>
+
+    <p class="intro">
+        India is famous for its rich culture, traditions, festivals,
+        historical monuments and diversity.
+    </p>
+
+    <p class="intro">
+        Our national flag is known as the Tiranga. It has three
+        colours: Saffron, White and Green, with the Ashoka Chakra
+        in the centre.
+    </p>
+
+    <p class="intro">
+        India is the world's largest democracy. We celebrate
+        unity in diversity.
+    </p>
+
+    <h2>Jai Hind! 🇮🇳</h2>
+
+    <!-- Ministers -->
+    <h2 class="section-title">Ministers of India</h2>
+
+    <div class="minister-container">
+
+    <%
+        Map<String, String> ministerDetails =
+            (Map<String, String>) request.getAttribute("ministers");
+
+        if (ministerDetails != null && !ministerDetails.isEmpty()) {
+
+            int count = 1;
+
+            for (Map.Entry<String, String> entry :
+                    ministerDetails.entrySet()) {
+    %>
+
+        <div class="minister-card">
+
+            <span class="minister-number">
+                Minister <%= count++ %>
+            </span>
+
+            <div class="minister-role">
+                <%= entry.getKey() %>
+            </div>
+
+            <h3 class="minister-name">
+                <%= entry.getValue() %>
+            </h3>
+
+        </div>
+
+    <%
+            }
+
+        } else {
+    %>
+
+        <p class="no-data">
+            Minister details are not available!
+        </p>
+
+    <%
+        }
+    %>
+
+    </div>
+
+    <footer>
+        🇮🇳 Proud Indian | Jai Hind! 🇮🇳
+    </footer>
+
+</div>
+
+<!-- Flag wind animation -->
+<script>
+(function () {
+    var NS = "http://www.w3.org/2000/svg";
+    var cloth = document.getElementById("flagCloth");
+
+    var W = 300, H = 200;
+    var STRIPS = 60;               // more strips = smoother cloth
+    var sw = W / STRIPS;
+    var AMPLITUDE = 9;             // how high the waves go
+    var SPEED = 3.2;               // wave speed
+    var WAVES = 1.6;               // number of waves across the flag
+
+    var strips = [], shades = [], pos = [];
+
+    for (var i = 0; i < STRIPS; i++) {
+        var x = i * sw;
+        var w = sw + 0.6;          // small overlap hides seams
+
+        var s = document.createElementNS(NS, "svg");
+        s.setAttribute("x", x);
+        s.setAttribute("y", 0);
+        s.setAttribute("width", w);
+        s.setAttribute("height", H);
+        s.setAttribute("viewBox", x + " 0 " + w + " " + H);
+        s.setAttribute("overflow", "hidden");
+
+        var use = document.createElementNS(NS, "use");
+        use.setAttribute("href", "#flagArt");
+
+        // light/shadow overlay to make folds look 3D
+        var shade = document.createElementNS(NS, "rect");
+        shade.setAttribute("x", x);
+        shade.setAttribute("y", 0);
+        shade.setAttribute("width", w);
+        shade.setAttribute("height", H);
+        shade.setAttribute("fill", "#000");
+        shade.setAttribute("fill-opacity", 0);
+
+        s.appendChild(use);
+        s.appendChild(shade);
+        cloth.appendChild(s);
+
+        strips.push(s);
+        shades.push(shade);
+        pos.push(x / W);           // 0 at pole -> 1 at free end
+    }
+
+    function draw(t) {
+        // slow gust: wind strength rises and falls
+        var gust = 1 + 0.25 * Math.sin(t * 0.5) + 0.1 * Math.sin(t * 1.3);
+
+        for (var i = 0; i < STRIPS; i++) {
+            var p = pos[i];
+            var ramp = Math.pow(p, 0.9);   // no movement at pole
+
+            var phase = p * Math.PI * 2 * WAVES - t * SPEED;
+            var wave = Math.sin(phase) + 0.35 * Math.sin(phase * 2.1 - t * 1.7);
+
+            strips[i].setAttribute("y", (AMPLITUDE * ramp * gust * wave).toFixed(2));
+
+            // shading follows the slope of the wave
+            var slope = Math.cos(phase) * ramp;
+            if (slope > 0) {
+                shades[i].setAttribute("fill", "#000");
+                shades[i].setAttribute("fill-opacity", (slope * 0.18).toFixed(3));
+            } else {
+                shades[i].setAttribute("fill", "#fff");
+                shades[i].setAttribute("fill-opacity", (-slope * 0.22).toFixed(3));
+            }
+        }
+    }
+
+    var reduce = window.matchMedia &&
+                 window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reduce) {
+        draw(0);                   // static flag for users who prefer no motion
+    } else {
+        function loop(ms) {
+            draw(ms / 1000);
+            requestAnimationFrame(loop);
+        }
+        requestAnimationFrame(loop);
+    }
+})();
+</script>
 
 </body>
 </html>
