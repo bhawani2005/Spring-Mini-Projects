@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -39,5 +40,15 @@ public class ProductController {
 	public String updateProduct(@PathVariable("id") int id,
 			@RequestBody Product product) {
 		return service.updateProduct(id, product);
+	}
+	
+	@PatchMapping("/update/{id}")
+	public String updateProductInChunks(@PathVariable("id") int id, @RequestBody Product product) {
+		return service.updateProductInChunks(id, product);
+	}
+	
+	@GetMapping("/delete/{id}")
+	public String deleteProduct(@PathVariable("id") int id) {
+		return service.deleteProduct(id);
 	}
  }

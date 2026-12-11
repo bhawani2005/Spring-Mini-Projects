@@ -75,7 +75,6 @@ public class ProductService implements ProductRepository {
 			result = true;
 		}
 		if(result) {
-			products.add(aProduct);
 			return "Product Updated.";
 		}
 		else {
