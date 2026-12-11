@@ -1,0 +1,19 @@
+server:
+  port: 8088
+spring:
+  application:
+    name: SpringMVCLayeredApp
+  datasource:
+    url: jdbc:oracle:thin:@localhost:1521:FREE
+    driver-class-name: oracle.jdbc.OracleDriver
+    username: shankar
+    password: BHAWANI
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  mvc:
+    view:
+      prefix: /WEB-INF/views/
+      suffix: .jsp
+  
